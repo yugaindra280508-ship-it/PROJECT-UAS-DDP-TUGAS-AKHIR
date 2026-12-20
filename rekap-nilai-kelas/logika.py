@@ -120,28 +120,28 @@ class Mahasiswa:
 
 
 #5. FUNGSI MENAMBAHKAN MAHASISWA
-def tambah_mahasiswa(data_mahasiswa,nama,nilai,bobot):
+def tambah_mahasiswa(data_mahasiswa, nama, nilai, bobot):
 
-    valid,pesan = validasi_input(nama,nilai,bobot)
+    valid, pesan = validasi_input(nama, nilai, bobot)
 
     if not valid:
-        return Salah,pesan
+        return False, pesan
 
-    # CEK NAMA GANDA
-    for mhs in data_mahasiswa:
-        if mhs.nama.lower() == nama.strip().lower():
-            return Salah, "Nama mahasiswa sudah terdaftar."
+    # Memeriksa apakah nama mahasiswa sudah terdaftar
+    for mahasiswa in data_mahasiswa:
+        if mahasiswa.nama.strip().lower() == nama.strip().lower():
+            return False, "Nama mahasiswa sudah terdaftar."
 
     # Membuat objek mahasiswa
-    mahasiswa = Mahasiswa(nama.strip(),nilai.salin(),bobot.salin())
+    mahasiswa = Mahasiswa(nama.strip(), nilai.copy(), bobot.copy())
 
     # Mengolah nilai mahasiswa
     mahasiswa.proses_nilai()
 
-    # Menyimpan objek ke dalam daftar
-    data_mahasiswa.tambahkan(mahasiswa)
+    # Menyimpan objek ke dalam list
+    data_mahasiswa.append(mahasiswa)
 
-    return Benar, "Data siswa berhasil ditambahkan."
+    return True, "Data mahasiswa berhasil ditambahkan."
 
 
 
